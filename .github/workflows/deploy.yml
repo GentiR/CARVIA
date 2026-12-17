@@ -32,6 +32,8 @@ jobs:
 
       - name: Build CARVIA
         run: npm run build
+        env:
+          VITE_MOCK: 'true'
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -51,3 +53,4 @@ jobs:
       - name: Deploy CARVIA
         id: deployment
         uses: actions/deploy-pages@v4
+
