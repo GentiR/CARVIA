@@ -1,7 +1,8 @@
-import { defineConfig } from 'vitest/config'
+﻿import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 export default defineConfig({
+  base: '/CARVIA/',
   plugins: [react(), tailwind()],
   optimizeDeps: {
     include: [
@@ -20,3 +21,4 @@ export default defineConfig({
   },
   test: { environment: 'jsdom', include: ['tests/**/*.test.{ts,tsx}'] },
 })
+

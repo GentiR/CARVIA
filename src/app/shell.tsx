@@ -1,4 +1,4 @@
-import {
+﻿import {
   Bell,
   CalendarDays,
   CarFront,
@@ -149,7 +149,7 @@ export function Logo() {
   return (
     <Link to="/cars" className="logo">
       CARVIA
-      <img src="/star.svg" alt="" />
+      <img src={import.meta.env.BASE_URL + "star.svg"} alt="" />
       <small>Drive beyond.</small>
     </Link>
   )
@@ -187,7 +187,7 @@ function PageContainer() {
         <Suspense fallback={<Skeleton />}>
           <Outlet />
         </Suspense>
-        {demo && <footer>CARVIA Demo · Sample inventory and reservations · No real payments</footer>}
+        {demo && <footer>CARVIA Demo Â· Sample inventory and reservations Â· No real payments</footer>}
       </div>
     </main>
   )
@@ -242,3 +242,4 @@ export function Protected() {
     <Navigate replace to={'/login?next=' + encodeURIComponent(l.pathname + l.search)} />
   )
 }
+

@@ -1,4 +1,4 @@
-import type { Car, Branch, Pricing, Catalog, Fleet } from '../types'
+﻿import type { Car, Branch, Pricing, Catalog, Fleet } from '../types'
 import { period } from '../lib/rental'
 function vehicle(
   n: number,
@@ -37,7 +37,7 @@ function vehicle(
     year: n % 3 === 0 ? 2025 : 2024,
     unit: 'day',
     transmission: [8, 9].includes(n) ? 'Manual' : 'Automatic',
-    images: [0, 1, 2].map((i) => '/images/' + n + '-' + i + '.webp'),
+    images: [0, 1, 2].map((i) => import.meta.env.BASE_URL + 'images/' + n + '-' + i + '.webp'),
     isNew: n === 1 || n === 7,
     blocked: n === 10 ? 'Under Maintenance' : n === 12 ? 'Unavailable' : undefined,
     description:
@@ -97,14 +97,14 @@ export const pricing: Pricing = {
     {
       id: 'green',
       name: 'Green Card',
-      description: 'Kartoni i gjelbër · International insurance coverage',
+      description: 'Kartoni i gjelbÃ«r Â· International insurance coverage',
       price: 25,
       excludes: [],
     },
     {
       id: 'europe',
       name: 'European Card',
-      description: 'Kartoni europian · Extended coverage across Europe',
+      description: 'Kartoni europian Â· Extended coverage across Europe',
       price: 40,
       excludes: [],
     },
@@ -138,13 +138,14 @@ function branch(
   address: string,
   lat: number,
   lng: number,
-  hours = '8:00 AM – 8:00 PM',
+  hours = '8:00 AM â€“ 8:00 PM',
 ): Branch {
-  return { id, name, address, lat, lng, hours, photo: '/images/office' + id + '.webp' }
+  return { id, name, address, lat, lng, hours, photo: import.meta.env.BASE_URL + 'images/office' + id + '.webp' }
 }
 export const branches = [
   branch('0', 'Main Branch', '350 Fifth Ave, New York, NY', 40.7484, -73.9857),
-  branch('1', 'Airport Office', 'JFK Airport, Queens, NY', 40.6446, -73.7797, '6:00 AM – 11:00 PM'),
+  branch('1', 'Airport Office', 'JFK Airport, Queens, NY', 40.6446, -73.7797, '6:00 AM â€“ 11:00 PM'),
   branch('2', 'Brooklyn Office', '55 Water St, Brooklyn, NY', 40.7033, -73.992),
   branch('3', 'Queens Office', '27-01 Queens Plaza N, Queens, NY', 40.7501, -73.9399),
 ]
+
