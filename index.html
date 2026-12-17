@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore the CARVIA rental fleet, plan your trip and manage your bookings."
+    />
+    <link rel="icon" href="/star.svg" />
+    <title>CARVIA — Drive beyond.</title>
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('carvia-theme') === 'dark' ? 'dark' : 'light'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
